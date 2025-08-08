@@ -44,4 +44,14 @@ public class TestController {
         return service.returnById(id);
     }
 
+    @PutMapping("/orders/{id}")
+    public boolean updateOrder(@RequestBody StockOrder order, @PathVariable int id){
+        return service.updateById(order, id);
+    }
+
+    @DeleteMapping("orders/{id}")
+    public boolean deleteOrder(@PathVariable int id){
+        return service.deleteById(id);
+    }
+
 }

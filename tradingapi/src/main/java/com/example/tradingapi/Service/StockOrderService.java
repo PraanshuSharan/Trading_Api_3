@@ -30,4 +30,31 @@ public class StockOrderService {
         return Optional.ofNullable(repository.findById(id).orElse(null));
     }
 
+    public boolean updateById(StockOrder order, int id){
+        Optional<StockOrder> prevOrderOpt = repository.findById(id);
+        if(prevOrderOpt.isPresent()){
+
+            StockOrder prevOrder = prevOrderOpt.get();
+            prevOrder.setPrice(order.getPrice());
+            prevOrder.setBuyOrSell(order.getBuyOrSell());
+            prevOrder.setStockName(order.getStockName());
+            prevOrder.setVolume(order.getVolume());
+            prevOrder.setStatusCode(order.getStatusCode());
+            repository.save(prevOrder);
+            return true;
+        }
+
+        return false;
+    }
+
+    public boolean deleteById(int id){
+        Optional<StockOrder> order=repository.findById(id);
+        if(order.isPresent()){
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
+
+    }
+
 }
